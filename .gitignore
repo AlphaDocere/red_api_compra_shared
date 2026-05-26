@@ -1,0 +1,14 @@
+# variables de entorno
+.env
+.env.local
+.env.production
+
+# node
+node_modules/
+
+# logs
+*.log
+
+# build
+dist/
+build/
