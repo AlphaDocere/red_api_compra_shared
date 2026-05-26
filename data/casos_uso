@@ -1,0 +1,35 @@
+8.1 Ver compras publicadas en la última hora
+Ideal para monitorear nuevas Compras Ágiles en tiempo real. Retorna todos los registros que tuvieron algún
+cambio en los últimos 60 minutos (3.600.000 ms).
+curl:
+curl -H "ticket: TU_TICKET_AQUI" \
+ "https://api2.mercadopublico.cl/v2/compra-agil?ttl_cambio_ms=3600000"
+
+
+ 8.2 Sincronización incremental entre dos fechas
+Útil para mantener una base de datos local actualizada. Se consulta el rango de tiempo desde la última
+sincronización hasta ahora.
+curl:
+curl -H "ticket: TU_TICKET_AQUI" \
+ "https://api2.mercadopublico.cl/v2/compra-agil?cambio_desde=2026-04-
+01T00:00:00Z&cambio_hasta=2026-04-02T00:00:00Z&ordenar_por=FechaUltimaModificacion
+
+8.3 Buscar por palabras clave y región
+Busca Compras Ágiles que contengan 'materiales electricos' en la Región Metropolitana, filtrando solo procesos
+publicados o con proveedor seleccionado.
+curl:
+curl -H "ticket: TU_TICKET_AQUI" \
+ "https://api2.mercadopublico.cl/v2/compraagil?q=materiales%20electricos&region=13&estado=publicada,proveedor_seleccionado"
+
+
+8.4 Obtener el detalle de una Compra Ágil
+Consulta el detalle completo de un proceso, incluyendo productos, proveedores y montos.
+curl:
+curl -H "ticket: TU_TICKET_AQUI" \
+ "https://api2.mercadopublico.cl/v2/compra-agil/1195-39-COT26"
+
+ 
+
+    
+
+
